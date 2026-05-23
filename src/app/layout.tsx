@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AppSidebar } from "@/components/AppSidebar";
 
 export const metadata: Metadata = {
-  title: "AgencyOS — PRD Studio",
-  description: "Turn a brief into a PRD.",
+  title: "AgencyOS",
+  description: "Operating system for your digital agency.",
 };
 
 export default function RootLayout({
@@ -13,7 +14,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="flex h-screen overflow-hidden">
+          <AppSidebar />
+          <div className="min-w-0 flex-1">{children}</div>
+        </div>
+      </body>
     </html>
   );
 }
