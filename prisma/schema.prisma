@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  assistant
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  title     String    @default("Untitled brief")
+  messages  Message[]
+  prds      Prd[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  role           Role
+  content        String       @db.Text
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
+
+// A generated PRD artifact. One conversation can produce several versions.
+model Prd {
+  id             String       @id @default(cuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  title          String
+  content        String       @db.Text
+  version        Int          @default(1)
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
