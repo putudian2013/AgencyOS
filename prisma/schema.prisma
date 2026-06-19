@@ -32,6 +32,18 @@ model Message {
   @@index([conversationId])
 }
 
+// A landing-page build brief produced by the wizard. `sections` is a JSON
+// array of { name, url, notes }; `brief` is the rendered markdown.
+model LandingBrief {
+  id        String   @id @default(cuid())
+  title     String
+  pageUrl   String   @default("")
+  sections  Json
+  brief     String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 // A generated PRD artifact. One conversation can produce several versions.
 model Prd {
   id             String       @id @default(cuid())
